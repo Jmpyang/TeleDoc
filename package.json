@@ -1,0 +1,45 @@
+{
+  "name": "rmdsbackend",
+  "version": "1.0.0",
+  "description": "The backend API for RMDS, handling user authentication, data storage, session management, and communication between the mobile/web apps, AI engine, and IoT modules. Built with a focus on scalability, security, and interoperability.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/G9-Remote-Medical-Diagnostics-System/RMDSBackend.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/G9-Remote-Medical-Diagnostics-System/RMDSBackend/issues"
+  },
+  "homepage": "https://github.com/G9-Remote-Medical-Diagnostics-System/RMDSBackend#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "child-process": "^1.0.2",
+    "cors": "^2.8.5",
+    "dompurify": "^3.3.0",
+    "dotenv": "^17.2.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "fs": "^0.0.1-security",
+    "helmet": "^8.1.0",
+    "joi": "^18.0.2",
+    "jsdom": "^27.2.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.10.1",
+    "nodemailer": "^7.0.11",
+    "path": "^0.12.7",
+    "sequelize": "^6.37.7",
+    "winston": "^3.17.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
