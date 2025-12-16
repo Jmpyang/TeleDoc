@@ -8,9 +8,10 @@ const securityController = require('../controllers/securityController');
 const onboardingController = require('../controllers/onboardingController');
 
 // Import middleware
-const { protect } = require('../../middleware/auth'); // Your authentication middleware
+const { authenticateJWT } = require('../../middleware/auth'); // Your authentication middleware
 const { validate } = require('../../middleware/validateInput'); // Your input validation middleware (if you have a generic one)
 const { registerSchema, loginSchema, updateProfileSchema, changePasswordSchema, requestPasswordResetSchema, resetPasswordSchema, verifyEmailSchema, onboardingSchema } = require('../validators/userSchema');
+
 
 
 // --- Public Routes (No Authentication Required) ---
@@ -24,7 +25,7 @@ router.get('/verify-email/:token', validate(verifyEmailSchema, 'params'), authCo
 
 
 // --- Protected Routes (Authentication Required) ---
-router.use(protect); // All routes below this will require a valid JWT
+router.use(authenticateJWT); // All routes below this will require a valid JWT
 
 // Auth Routes (cont.)
 router.post('/logout', authController.logout); // Server-side logout (if applicable)

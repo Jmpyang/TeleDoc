@@ -6,7 +6,7 @@ const { formatResponse } = require('../utils/helpers');
 // For JWT secret key
 const JWT_SECRET = process.env.JWT_SECRET || 'supersecretjwtkey'; // USE A STRONG SECRET IN .env
 
-exports.authenticateJWT = (req, res, next) => {
+const authenticateJWT = (req, res, next) => {
     const authHeader = req.headers.authorization;
 
     if (authHeader) {
@@ -33,3 +33,7 @@ exports.authenticateJWT = (req, res, next) => {
         res.status(401).json(formatResponse(false, 'Authentication token required.'));
     }
 };
+
+// Export both as named export and as default
+exports.authenticateJWT = authenticateJWT;
+module.exports = authenticateJWT;

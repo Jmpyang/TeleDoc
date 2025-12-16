@@ -1,7 +1,7 @@
 const SuperAdmin = require('../models/SuperAdmin');
 const { supabase } = require('../../config/supabaseClient');
 const { v4: uuidv4 } = require('uuid');
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 
 class SuperAdminService {
   // Authentication

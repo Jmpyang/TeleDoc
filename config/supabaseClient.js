@@ -23,5 +23,14 @@ async function withRetry(fn, retries = 3) {
   throw lastError;
 }
 
-module.exports = { supabase, withRetry };
+function handleSupabaseError(error, context = '') {
+  const message = error?.message || 'Unknown error';
+  return {
+    success: false,
+    error: message,
+    context: context
+  };
+}
+
+module.exports = { supabase, withRetry, handleSupabaseError };
 
